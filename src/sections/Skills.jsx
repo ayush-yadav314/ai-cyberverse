@@ -146,7 +146,7 @@ function Skills() {
                 aria-label={`Project: ${p.name}`}
                 {...interact(p.id)}
               >
-                <rect x={p.x - 100} y={p.y - 20} width="200" height="40" rx="20" />
+              <rect x={p.x - 80} y={p.y - 18} width="160" height="36" rx="18" />
                 <text x={p.x} y={p.y} dy=".35em" textAnchor="middle">
                   {p.short}
                 </text>
@@ -293,7 +293,7 @@ function Skills() {
                   </div>
                 ) : (
                   <p className="skills__none">
-                    Not tied to one of the two featured projects.
+                    Not tied to one of the featured projects.
                   </p>
                 )}
               </>

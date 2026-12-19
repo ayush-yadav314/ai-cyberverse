@@ -5,12 +5,13 @@ export const clusters = [
   { id: 'concepts', title: 'CONCEPTS', color: '#a3e635', cx: 230, cy: 450 },
 ]
 
+// Project pills sit in a 2x2 grid in the middle of the constellation
 export const projects = [
   {
     id: 'browser',
     name: 'Autonomous Browser Agent',
     short: 'Browser Agent',
-    x: 500,
+    x: 410,
     y: 285,
     blurb:
       'Turns plain-English goals into browser actions, using a local LLM.',
@@ -19,10 +20,28 @@ export const projects = [
     id: 'finance',
     name: 'Financial Research Assistant',
     short: 'Finance Assistant',
-    x: 500,
-    y: 355,
+    x: 590,
+    y: 285,
     blurb:
       'A multi-agent research workflow built on LangGraph and live market data.',
+  },
+  {
+    id: 'platelog',
+    name: 'PlateLog',
+    short: 'PlateLog',
+    x: 410,
+    y: 345,
+    blurb:
+      'A full-stack workout tracker with progress charts and an AI coach.',
+  },
+  {
+    id: 'cedentiq',
+    name: 'CedentIQ',
+    short: 'CedentIQ',
+    x: 590,
+    y: 345,
+    blurb:
+      'Predicts which reinsurance cedents may leave at renewal, using classic machine learning on synthetic data.',
   },
 ]
 
@@ -34,8 +53,8 @@ export const skills = [
     name: 'Python',
     cluster: 'programming',
     status: 'hands-on',
-    projects: ['browser', 'finance'],
-    note: 'The main language behind my agent projects and CedentIQ.',
+    projects: ['browser', 'finance', 'platelog', 'cedentiq'],
+    note: 'The main language behind my agent projects, the PlateLog backend and CedentIQ.',
   },
   {
     id: 'java',
@@ -66,8 +85,8 @@ export const skills = [
     name: 'React',
     cluster: 'programming',
     status: 'hands-on',
-    projects: [],
-    note: 'Used to build PlateLog and this portfolio.',
+    projects: ['platelog'],
+    note: 'Used to build the PlateLog frontend and this portfolio.',
   },
 
   // Agentic AI
@@ -108,7 +127,7 @@ export const skills = [
     name: 'LLM applications',
     cluster: 'agentic',
     status: 'hands-on',
-    projects: ['browser', 'finance'],
+    projects: ['browser', 'finance', 'platelog'],
     note: 'Applications built on local and hosted models: the browser agent, the financial assistant and the AI coach in PlateLog.',
   },
 
@@ -126,7 +145,7 @@ export const skills = [
     name: 'Streamlit',
     cluster: 'tools',
     status: 'hands-on',
-    projects: ['browser', 'finance'],
+    projects: ['browser', 'finance', 'cedentiq'],
     note: 'The interface for the browser agent, the financial assistant and CedentIQ. The finance assistant and CedentIQ are deployed on Streamlit Community Cloud.',
   },
   {
@@ -150,7 +169,7 @@ export const skills = [
     name: 'FastAPI',
     cluster: 'tools',
     status: 'hands-on',
-    projects: [],
+    projects: ['platelog'],
     note: 'Powers the backend of PlateLog.',
   },
   {
@@ -158,7 +177,7 @@ export const skills = [
     name: 'PostgreSQL',
     cluster: 'tools',
     status: 'hands-on',
-    projects: [],
+    projects: ['platelog'],
     note: 'Stores the data of PlateLog in production.',
   },
 
@@ -200,7 +219,7 @@ export const skills = [
     name: 'Classical ML',
     cluster: 'concepts',
     status: 'hands-on',
-    projects: [],
+    projects: ['cedentiq'],
     note: 'Logistic regression, cross-validation and model comparison with scikit-learn in CedentIQ.',
   },
 ]
