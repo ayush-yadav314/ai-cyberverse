@@ -35,7 +35,7 @@ export const skills = [
     cluster: 'programming',
     status: 'hands-on',
     projects: ['browser', 'finance'],
-    note: 'The main language behind both of my projects.',
+    note: 'The main language behind my agent projects and CedentIQ.',
   },
   {
     id: 'java',
@@ -127,7 +127,7 @@ export const skills = [
     cluster: 'tools',
     status: 'hands-on',
     projects: ['browser', 'finance'],
-    note: 'The interface for both projects. The finance assistant is deployed on Streamlit Community Cloud.',
+    note: 'The interface for the browser agent, the financial assistant and CedentIQ. The finance assistant and CedentIQ are deployed on Streamlit Community Cloud.',
   },
   {
     id: 'plotly',
@@ -194,5 +194,13 @@ export const skills = [
     status: 'learning',
     projects: [],
     note: 'Exploring retrieval-augmented generation to ground LLMs in real data.',
+  },
+  {
+    id: 'classicalml',
+    name: 'Classical ML',
+    cluster: 'concepts',
+    status: 'hands-on',
+    projects: [],
+    note: 'Logistic regression, cross-validation and model comparison with scikit-learn in CedentIQ.',
   },
 ]

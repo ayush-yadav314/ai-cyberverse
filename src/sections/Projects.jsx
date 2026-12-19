@@ -6,7 +6,7 @@ function Projects() {
   return (
     <section id="projects" className="projects">
       <header className="projects__header">
-        <p className="projects__eyebrow">&gt; 04 / PROJECTS</p>
+        <p className="projects__eyebrow">&gt; 05 / PROJECTS</p>
         <h2 className="projects__title">
           Real <span className="gradient-text">AI work</span>
         </h2>

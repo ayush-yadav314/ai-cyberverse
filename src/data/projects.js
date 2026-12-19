@@ -300,4 +300,81 @@ export const featuredProjects = [
       'Contact form that delivers messages to my inbox through Formspree',
     ],
   },
+    {
+    id: 'cedentiq',
+    index: '05',
+    icon: 'activity',
+    year: 'ML dashboard',
+    title: 'CedentIQ: Cedent Retention Dashboard',
+    tagline: 'Know which cedents will leave, before renewal does.',
+    color: '#fb923c',
+    screenshot: null,
+    github: 'https://github.com/ayush-yadav314/cedent-retention-dashboard',
+    demo: 'https://cedent-retention-dashboard.streamlit.app',
+    demoNote:
+      'Hosted on Streamlit Community Cloud. If the app has been idle, the first load can take a few seconds.',
+    disclaimer:
+      'All data is synthetic and the cedent names are fictional. Results show how the method works, not how a real portfolio behaves.',
+    problem:
+      'A reinsurer sells protection to cedents (insurance companies). Every treaty comes up for renewal each year, and a large cedent that leaves takes its premium with it. The team cannot call everyone, so it needs to know who may leave, why, and whether acting is worth the cost.',
+    approach:
+      'A logistic regression model estimates each cedent\u2019s churn probability. A cedent is flagged only when the expected saving beats the cost of acting: probability × margin × premium × success rate > cost. Every term is a slider in the Streamlit dashboard.',
+    features: [
+      'Priority list with top-3 spotlight cards and a ranked table showing churn risk, renewal urgency, reasons and recommended action, with CSV download',
+      'Portfolio view of the churn probability spread and premium at risk by risk level and region',
+      'Cedent detail with a chart of the factors pushing it towards leaving or staying',
+      'Scenarios showing the expected saving if the action works 30%, 50%, 70% or 100% of the time',
+      'CSV upload to score new renewals, plus sidebar assumptions for margin, cost, success rate and team capacity',
+      '6 automated tests covering data, probabilities and the decision formula',
+    ],
+    stack: ['Python', 'scikit-learn', 'Streamlit', 'XGBoost', 'pytest'],
+    flow: [
+      {
+        label: 'Cedent data',
+        kind: 'data',
+        desc: 'Synthetic cedents and their churn history are generated automatically on first run. You can also upload a CSV of new renewals.',
+      },
+      {
+        label: 'Churn model',
+        kind: 'ai',
+        desc: 'Logistic regression estimates each cedent\u2019s churn probability. It is a classic ML model, not an LLM, and its reasons come from model weights.',
+      },
+      {
+        label: 'Decision rule',
+        kind: 'code',
+        desc: 'A cedent is flagged only if probability × margin × premium × success rate is greater than the cost of acting. Each term is a slider.',
+      },
+      {
+        label: 'Reasons + action',
+        kind: 'code',
+        desc: 'Each cedent gets reasons and a recommended action in the ranked priority list.',
+      },
+      {
+        label: 'Dashboard',
+        kind: 'ui',
+        desc: 'Streamlit shows the priority list, portfolio charts, a cedent detail view and success-rate scenarios.',
+      },
+    ],
+    flowNote: 'Simplified view of the pipeline.',
+    details: [
+      {
+        q: 'Why not just use accuracy?',
+        a: 'About 80% of cedents stay, so a model that says nobody will leave is already 80.5% accurate and completely useless. The project judges the model with AUC, calibration and the money the decisions save.',
+      },
+      {
+        q: 'Which model won?',
+        a: 'In 5-fold cross-validation, logistic regression reached an AUC of 0.81 against 0.79 for XGBoost. That is expected because the synthetic data was generated from a logistic formula, so the comparison must be repeated on real data.',
+      },
+      {
+        q: 'What do the results show?',
+        a: 'On synthetic data the money-based rule had the lowest cost at every success rate tested: a 61% saving against doing nothing if the action always works, and 8% if it works 30% of the time. The saving depends heavily on how often the action works, which only a pilot can measure.',
+      },
+    ],
+    limitations: [
+      'The data is synthetic, so this shows how the method works, not how a real portfolio behaves.',
+      'Savings assume the action works with the chosen probability. Only a pilot can measure the real rate.',
+      'Reasons come from model weights. They show association, not proof of cause.',
+      'The dashboard trains and scores on the same history, so its numbers are not an accuracy claim.',
+    ],
+  },
 ]

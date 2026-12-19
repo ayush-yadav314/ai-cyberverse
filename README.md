@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="AI CYBERVERSE: portfolio of Ayush Yadav, aspiring AI Developer" width="100%" />
+<img src="docs/banner.svg" alt="AI CYBERVERSE: portfolio of Ayush Yadav, AI Developer" width="100%" />
 
 <br />
 
@@ -63,7 +63,7 @@ Open the [live site](https://ai-cyberverse.vercel.app) and try these in order:
 | **Hero** | Animated name, a canvas neural orb that follows the pointer, an illustrative agent terminal |
 | **AI Universe** | Interactive diagram of the agent lifecycle |
 | **About** | Profile card, learning timeline, a "currently learning" list and the DSA Lab |
-| **Projects** | Four featured case studies with clickable architecture flows |
+| **Projects** | Five featured case studies with clickable architecture flows |
 | **Skills** | A constellation of skills grouped in clusters, tied to the projects that use them |
 | **Contact** | Social links and an optional form that stays disabled until connected to a service |
 
@@ -104,6 +104,7 @@ flowchart LR
 | **Multi-Agent Financial Research Assistant** | Multi-agent market research with live data and sentiment analysis | LangGraph, Gemini 2.5 Flash, yfinance, Plotly, Streamlit | [GitHub](https://github.com/ayush-yadav314/financial-agent-ai) · [Live demo](https://financial-agent-ai-a.streamlit.app/) |
 | **PlateLog** | Full-stack workout tracker with progress charts and an AI coach | React, FastAPI, PostgreSQL, Groq API | [GitHub](https://github.com/ayush-yadav314/platelog) · [Live demo](https://platelog-alpha.vercel.app/) |
 | **AI CYBERVERSE** | This portfolio | React, Vite, Motion, Canvas, SVG | [Live site](https://ai-cyberverse.vercel.app) |
+| **CedentIQ** | Predicts which reinsurance cedents may leave at renewal, and whether acting pays (synthetic data) | Python, scikit-learn, Streamlit | [GitHub](https://github.com/ayush-yadav314/cedent-retention-dashboard) · [Live demo](https://cedent-retention-dashboard.streamlit.app) |
 
 <details>
 <summary><b>Autonomous Browser Agent: how it works</b></summary>
@@ -180,6 +181,31 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><b>CedentIQ: how it works</b></summary>
+
+<br />
+
+A logistic regression model estimates each cedent's churn probability. A cedent is flagged only when the expected saving beats the cost of acting. The Streamlit dashboard has sliders for margin, cost and success rate, and it can score an uploaded CSV of new renewals.
+
+```mermaid
+flowchart LR
+  D["Synthetic cedent data<br/>or CSV upload"] --> M["Logistic regression<br/>churn probability"]
+  M --> R{"p × margin × premium × success > cost ?"}
+  R -- "yes" --> P["Priority list<br/>reasons and action"]
+  R -- "no" --> F["Regular follow-up"]
+  P --> U["Streamlit dashboard"]
+
+  classDef ai stroke:#ec4899,stroke-width:2px;
+  classDef code stroke:#8b5cf6,stroke-width:2px;
+  class M ai;
+  class R code;
+```
+
+**Limitations:** all data is synthetic, so it shows how the method works, not how a real portfolio behaves. Savings assume the retention action works at the chosen rate, which only a pilot can measure. Reasons show association, not proof of cause.
+
+</details>
+
 ---
 
 ## Engineering decisions
@@ -204,7 +230,8 @@ flowchart LR
 - The canvas animation pauses off-screen and uses fewer particles on small screens
 - Touch devices skip the cursor glow and tilt effects
 - SEO meta tags, Open Graph and Twitter card tags
--Lighthouse (mobile, simulated throttling, October 2026): Performance 88, Accessibility 100, Best Practices 100, SEO 100. Scores vary a little between runs.
+
+Lighthouse (mobile, simulated throttling, October 2026): Performance 88, Accessibility 100, Best Practices 100, SEO 100. Scores vary a little between runs.
 
 ---
 
@@ -245,8 +272,8 @@ npm run dev
 
 ```
 src/
-  components/   Navbar, NeuralOrb, HeroTerminal, DsaLab, ProjectCard,
-                Magnetic, Tilt, CursorGlow, ScrollProgress, Loader
+  components/   Navbar, NeuralOrb, HeroTerminal, DsaLab, ProjectCard, Magnetic, Tilt,
+                CursorGlow, ScrollProgress, ScrollGlow, SectionDivider, Loader
   sections/     Hero, About, AIUniverse, Projects, Skills, Contact
   data/         projects, skills, timeline, agentStages, navLinks, binarySearch
   hooks/        useActiveSection
@@ -276,6 +303,7 @@ public/         favicon and static files
 ## Honest notes and limitations
 
 - The contact form stays **disabled** until it is connected to a form service, so it never pretends to send a message.
+- CedentIQ runs on **synthetic data**, and its card says so.
 - Some project cards show generated artwork until real screenshots are added.
 - The DSA Lab covers one algorithm (binary search) and is a walkthrough, not a record of problems solved.
 - The agent loop and terminal are illustrative.
